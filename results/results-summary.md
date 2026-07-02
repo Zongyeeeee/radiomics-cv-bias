@@ -121,6 +121,7 @@ Model:  bias ~ z(log p/n) + z(log n) + z(|class_balance−0.5|) + C(model), rand
 - **XGBoost excluded (200 cells):** log p/n β=-0.0014 p=0.503; log n β=-0.0041 p=0.048.
 - **RBF-SVM excluded (195 cells):** the pooled log n effect vanishes: log n β=-0.0005 p=0.789; log p/n β=-0.0027 p=0.140. (Per-model, only the RBF-SVM has a non-null log n slope; the other four are indistinguishable from zero in magnitude.)
 - **Coefficient resolution:** MDE@80% (2-sided α=.05) ≈ 0.0050 std units (both regime slopes near/below it). Practical log n effect over n=51→969: Δbias=-0.0160 AUC.
+- **Equivalence of the p/n effect (TOST):** β=-0.0017 std (95% CI [-0.0052, +0.0018]); two one-sided tests against a smallest-effect-of-interest of ±0.005 std reject an effect larger than that (p_TOST=0.031) — the p/n effect is statistically bounded within a negligible band, not merely non-significant. Across the full observed p/n range (0.61→59.7) this is a bias change of -0.0077 AUC (95% CI [-0.0238, +0.0084]), against +0.0436 AUC for the model-family spread (RBF-SVM vs random forest): about 6x smaller at the point estimate, and below the family spread even at the confidence interval's adverse end.
 
 ### Power / minimum-detectable-effect (MDE) per model
 
