@@ -96,7 +96,7 @@ def fig_bias_by_regime(prim):
     ax.axhline(0, color="k", lw=0.8, ls=":")
     ax.set_xticklabels(labels)
     ax.set_xlabel("p/n regime"); ax.set_ylabel("optimistic bias")
-    ax.set_title("Optimistic bias by dimensionality regime "
+    ax.set_title("Optimistic bias by dimensionality regime\n"
                  "(diamond = mean; all models, PRIMARY config)")
     plt.tight_layout(); plt.savefig(os.path.join(FIG, "figB_bias_by_regime.png"), dpi=150)
     plt.close()
@@ -163,7 +163,7 @@ def fig_rq3_coef(prim):
         ax.text(c, y + 0.18, f"{c:+.4f} {star}", ha="center", fontsize=8)
     ax.set_yticks(ys); ax.set_yticklabels(labels)
     ax.set_xlabel("standardized coefficient on bias  (±95% CI)")
-    ax.set_title(f"RQ3 mixed-effects regime coefficients "
+    ax.set_title(f"RQ3 mixed-effects regime coefficients\n"
                  f"(red = sig.; N={n_ds} datasets, {n_cells} cells)")
     ax.margins(y=0.25)
     plt.tight_layout(); plt.savefig(os.path.join(FIG, "figD_rq3_coefplot.png"), dpi=150)
